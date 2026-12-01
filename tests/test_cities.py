@@ -55,17 +55,17 @@ def test_dashboard_page(client):
     assert client.get("/static/app.js").status_code == 200
 
 
-def test_dashboard_is_blue(client):
+def test_dashboard_is_green(client):
     response = client.get("/static/style.css")
     assert response.status_code == 200
     css = response.get_data(as_text=True)
     # header (hero card)
-    assert "--accent: #2563eb" in css
-    assert "--accent-deep: #1e3a8a" in css
+    assert "--accent: #16a34a" in css
+    assert "--accent-deep: #166534" in css
     assert "linear-gradient(135deg, var(--accent), var(--accent-deep))" in css
     # drawer
-    assert "--drawer: #1d4ed8" in css
-    assert "--drawer-muted: #c9dcfb" in css
+    assert "--drawer: #15803d" in css
+    assert "--drawer-muted: #c8f0d6" in css
     assert "background: var(--drawer);" in css
     assert ".city.active { background: var(--drawer-active)" in css
     assert "border: 1px solid var(--drawer-line); background: var(--drawer-field)" in css
@@ -73,18 +73,18 @@ def test_dashboard_is_blue(client):
     # buttons
     assert ".unit.on { background: var(--card)" in css
     assert "color: var(--accent-deep)" in css
-    assert "--accent-tint: #dbeafe" in css
+    assert "--accent-tint: #dcfce7" in css
     # chart (colour lives in CSS, not in app.js)
-    assert ".chart .rain-bar { fill: rgba(29, 78, 216, .30)" in css
-    assert "--rain: #1d4ed8" in css
+    assert ".chart .rain-bar { fill: rgba(21, 128, 61, .30)" in css
+    assert "--rain: #15803d" in css
     js = client.get("/static/app.js").get_data(as_text=True)
     assert "#" not in js
     assert "rgb" not in js
-    # no green left
-    for green in ("#16a34a", "#166534", "#15803d", "#dcfce7", "#c8f0d6", "#eef8f1", "#142a1f",
-                  "#55705f", "#d3eadb", "#f3fbf6", "#0b2a1c", "#1f5c3d", "21, 128, 61"):
-        assert green not in css
-        assert green not in js
+    # no blue left
+    for blue in ("#2563eb", "#1e3a8a", "#1d4ed8", "#dbeafe", "#c9dcfb", "#eff5fc", "#13233d",
+                 "#52627e", "#d4e0f2", "#f4f8fd", "#0b1a3a", "#1f3d7a", "29, 78, 216"):
+        assert blue not in css
+        assert blue not in js
     # no pink left
     for pink in ("#ff69b4", "#d63384", "#e0287d", "#e0479e", "#ffe4f1", "#fff5fa", "#ffd6ea",
                  "#fdf0f6", "#f3d3e3", "#2b1524", "#7a5468", "#3a0f2a", "#7a2a5c", "224, 71, 158"):
