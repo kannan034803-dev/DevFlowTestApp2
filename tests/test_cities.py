@@ -55,17 +55,17 @@ def test_dashboard_page(client):
     assert client.get("/static/app.js").status_code == 200
 
 
-def test_dashboard_is_green(client):
+def test_dashboard_is_blue(client):
     response = client.get("/static/style.css")
     assert response.status_code == 200
     css = response.get_data(as_text=True)
     # header (hero card)
-    assert "--accent: #16a34a" in css
-    assert "--accent-deep: #166534" in css
+    assert "--accent: #1a6fd6" in css
+    assert "--accent-deep: #1e40af" in css
     assert "linear-gradient(135deg, var(--accent), var(--accent-deep))" in css
     # drawer
-    assert "--drawer: #15803d" in css
-    assert "--drawer-muted: #c8f0d6" in css
+    assert "--drawer: #1e4fa3" in css
+    assert "--drawer-muted: #c6dbf7" in css
     assert "background: var(--drawer);" in css
     assert ".city.active { background: var(--drawer-active)" in css
     assert "border: 1px solid var(--drawer-line); background: var(--drawer-field)" in css
@@ -73,10 +73,15 @@ def test_dashboard_is_green(client):
     # buttons
     assert ".unit.on { background: var(--card)" in css
     assert "color: var(--accent-deep)" in css
-    assert "--accent-tint: #dcfce7" in css
+    assert "--accent-tint: #dce9fb" in css
     # chart (colour lives in CSS, not in app.js)
-    assert ".chart .rain-bar { fill: rgba(21, 128, 61, .30)" in css
-    assert "--rain: #15803d" in css
+    assert "--rain-bar: rgba(30, 91, 184, .30)" in css
+    assert ".chart .rain-bar { fill: var(--rain-bar)" in css
+    assert "--rain: #1e5bb8" in css
+    # no green left
+    for green in ("#16a34a", "#166534", "#15803d", "#c8f0d6", "#dcfce7", "#eef8f1", "#142a1f",
+                  "#55705f", "#d3eadb", "#f3fbf6", "#0b2a1c", "#1f5c3d", "21, 128, 61"):
+        assert green not in css
     js = client.get("/static/app.js").get_data(as_text=True)
     assert "#" not in js
     assert "rgb" not in js
