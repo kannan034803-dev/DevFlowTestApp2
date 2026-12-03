@@ -1,10 +1,13 @@
 * { box-sizing: border-box; }
 :root {
-  --bg: #eef4fb; --card: #ffffff; --ink: #132238; --muted: #556680; --line: #d3e0ee;
-  --accent: #1a6fd6; --warm: #f08a24; --rain: #1e5bb8; --rain-bar: rgba(30, 91, 184, .30); --drawer: #1e4fa3; --drawer-ink: #ffffff;
-  --accent-deep: #1e40af; --accent-tint: #dce9fb; --day: #f2f7fd; --drawer-muted: #c6dbf7;
+  --bg: #edf7f1; --card: #ffffff; --ink: #12291c; --muted: #4f6b5a; --line: #d0e6d8;
+  --accent: #1e9e55; --warm: #f08a24; --rain: #177a43; --rain-bar: rgba(23, 122, 67, .30); --drawer: #1b7a45; --drawer-ink: #ffffff;
+  --accent-deep: #11673a; --accent-tint: #d7f2e2; --day: #f1faf4; --drawer-muted: #c3ead2;
   --drawer-line: rgba(255,255,255,.45); --drawer-field: rgba(255,255,255,.18); --drawer-active: rgba(255,255,255,.24);
-  --night-from: #0a1b33; --night-to: #1c3f75;
+  --night-from: #08241a; --night-to: #1a5236;
+  --chart-line: #1e9e55; --temp-area: rgba(30, 158, 85, .12);
+  --on-accent: #ffffff; --danger: #ff8a80; --error-bg: #fdecea; --error-ink: #a12a1c;
+  --shadow: rgba(0,0,0,.25); --scrim: rgba(0,0,0,.4); --hero-muted: rgba(255,255,255,.85);
 }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
 h1, h2 { margin: 0; }
@@ -20,9 +23,9 @@ h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 12px
 .brand small { display: block; color: var(--drawer-muted); font-size: 12px; }
 .drawer-title { color: var(--drawer-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin: 6px 0 0; }
 .search { position: relative; }
-.search input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--drawer-line); background: var(--drawer-field); color: #fff; font-size: 15px; }
+.search input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--drawer-line); background: var(--drawer-field); color: var(--on-accent); font-size: 15px; }
 .search input::placeholder { color: var(--drawer-muted); }
-.results { position: absolute; left: 0; right: 0; top: 44px; z-index: 5; list-style: none; margin: 0; padding: 4px; background: #fff; color: var(--ink); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.results { position: absolute; left: 0; right: 0; top: 44px; z-index: 5; list-style: none; margin: 0; padding: 4px; background: var(--card); color: var(--ink); border-radius: 8px; box-shadow: 0 8px 24px var(--shadow); }
 .results li button { width: 100%; text-align: left; padding: 8px 10px; border: 0; background: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
 .results li button:hover, .results li button:focus { background: var(--accent-tint); }
 .results .none { padding: 8px 10px; color: var(--muted); font-size: 14px; }
@@ -33,7 +36,7 @@ h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 12px
 .city .pick small { display: block; color: var(--drawer-muted); font-size: 12px; }
 .city .remove { background: none; border: 0; color: var(--drawer-muted); font-size: 18px; padding: 6px 10px; cursor: pointer; visibility: hidden; }
 .city:hover .remove, .city .remove:focus { visibility: visible; }
-.city .remove:hover { color: #ff8a80; }
+.city .remove:hover { color: var(--danger); }
 .units { display: flex; gap: 6px; }
 .unit { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--drawer-line); background: none; color: var(--drawer-ink); cursor: pointer; }
 .unit.on { background: var(--card); border-color: var(--card); color: var(--accent-deep); font-weight: 600; }
@@ -43,14 +46,14 @@ h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 12px
 .topbar h1 { font-size: 26px; }
 .topbar p { margin: 2px 0 0; }
 .menu { display: none; font-size: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-.error { background: #fdecea; color: #a12a1c; padding: 10px 14px; border-radius: 8px; }
+.error { background: var(--error-bg); color: var(--error-ink); padding: 10px 14px; border-radius: 8px; }
 
 /* the dashboard */
 .dashboard { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-.hero { display: flex; align-items: center; gap: 20px; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; border: 0; }
+.hero { display: flex; align-items: center; gap: 20px; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: var(--on-accent); border: 0; }
 .hero.night { background: linear-gradient(135deg, var(--night-from), var(--night-to)); }
-.hero .muted { color: rgba(255,255,255,.85); }
+.hero .muted { color: var(--hero-muted); }
 .hero-icon { font-size: 64px; }
 .hero-temp { font-size: 54px; font-weight: 700; line-height: 1; }
 .hero-text { font-size: 18px; margin: 6px 0 4px; }
@@ -61,8 +64,8 @@ h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 12px
 .tile-value.small { font-size: 17px; }
 .chart-card, .dashboard > .card:last-child { grid-column: 1 / -1; }
 .chart svg { width: 100%; height: auto; display: block; }
-.chart .temp-line { fill: none; stroke: var(--warm); stroke-width: 2.5; }
-.chart .temp-area { fill: rgba(240, 138, 36, .12); }
+.chart .temp-line { fill: none; stroke: var(--chart-line); stroke-width: 2.5; }
+.chart .temp-area { fill: var(--temp-area); }
 .chart .rain-bar { fill: var(--rain-bar); }
 .chart text { font-size: 11px; fill: var(--muted); }
 .chart .temp-label { fill: var(--ink); font-weight: 600; }
@@ -77,7 +80,7 @@ h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 12px
 @media (max-width: 900px) {
   .drawer { position: fixed; inset: 0 auto 0 0; z-index: 20; transform: translateX(-100%); transition: transform .2s ease; }
   .drawer.open { transform: translateX(0); }
-  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 10; }
+  .scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 10; }
   .menu { display: block; }
   .main { padding: 16px; }
   .dashboard { grid-template-columns: 1fr; }
