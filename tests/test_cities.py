@@ -55,17 +55,17 @@ def test_dashboard_page(client):
     assert client.get("/static/app.js").status_code == 200
 
 
-def test_dashboard_is_blue(client):
+def test_dashboard_is_green(client):
     response = client.get("/static/style.css")
     assert response.status_code == 200
     css = response.get_data(as_text=True)
     # header (hero card)
-    assert "--accent: #1a6fd6" in css
-    assert "--accent-deep: #1e40af" in css
+    assert "--accent: #1e9e55" in css
+    assert "--accent-deep: #11673a" in css
     assert "linear-gradient(135deg, var(--accent), var(--accent-deep))" in css
     # drawer
-    assert "--drawer: #1e4fa3" in css
-    assert "--drawer-muted: #c6dbf7" in css
+    assert "--drawer: #1b7a45" in css
+    assert "--drawer-muted: #c3ead2" in css
     assert "background: var(--drawer);" in css
     assert ".city.active { background: var(--drawer-active)" in css
     assert "border: 1px solid var(--drawer-line); background: var(--drawer-field)" in css
@@ -73,11 +73,22 @@ def test_dashboard_is_blue(client):
     # buttons
     assert ".unit.on { background: var(--card)" in css
     assert "color: var(--accent-deep)" in css
-    assert "--accent-tint: #dce9fb" in css
+    assert "--accent-tint: #d7f2e2" in css
     # chart (colour lives in CSS, not in app.js)
-    assert "--rain-bar: rgba(30, 91, 184, .30)" in css
+    assert "--chart-line: #1e9e55" in css
+    assert ".chart .temp-line { fill: none; stroke: var(--chart-line)" in css
+    assert ".chart .temp-area { fill: var(--temp-area)" in css
+    assert "--rain-bar: rgba(23, 122, 67, .30)" in css
     assert ".chart .rain-bar { fill: var(--rain-bar)" in css
-    assert "--rain: #1e5bb8" in css
+    assert "--rain: #177a43" in css
+    assert "--muted: #4f6b5a" in css
+    # every colour is a CSS variable: no hex / rgb outside :root
+    rest = css[css.index("}", css.index(":root")) + 1:]
+    assert "#" not in rest
+    assert "rgb" not in rest
+    html = client.get("/").get_data(as_text=True)
+    assert "style=" not in html
+    assert "#" not in html.replace('href="#', "").replace("&#", "")
     # no green left
     for green in ("#16a34a", "#166534", "#15803d", "#c8f0d6", "#dcfce7", "#eef8f1", "#142a1f",
                   "#55705f", "#d3eadb", "#f3fbf6", "#0b2a1c", "#1f5c3d", "21, 128, 61"):
@@ -86,7 +97,8 @@ def test_dashboard_is_blue(client):
     assert "#" not in js
     assert "rgb" not in js
     # no blue left
-    for blue in ("#2563eb", "#1e3a8a", "#1d4ed8", "#dbeafe", "#c9dcfb", "#eff5fc", "#13233d",
+    for blue in ("#1a6fd6", "#1e40af", "#1e4fa3", "#c6dbf7", "#dce9fb", "#1e5bb8", "30, 91, 184",
+                 "#eef4fb", "#132238", "#556680", "#d3e0ee", "#f2f7fd", "#0a1b33", "#1c3f75","#2563eb", "#1e3a8a", "#1d4ed8", "#dbeafe", "#c9dcfb", "#eff5fc", "#13233d",
                  "#52627e", "#d4e0f2", "#f4f8fd", "#0b1a3a", "#1f3d7a", "29, 78, 216"):
         assert blue not in css
         assert blue not in js

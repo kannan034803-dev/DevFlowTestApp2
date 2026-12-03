@@ -1,4 +1,4 @@
 # Project notes
 
 ## Decisions
-- Theme colour is blue (accent #1a6fd6, drawer #1e4fa3) - colours live only in CSS variables in static/style.css, never in app.js.
+- Theme colour is green (accent #1e9e55, drawer #1b7a45) - colours live only in CSS variables in static/style.css, never in app.js.
